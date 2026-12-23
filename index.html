@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b3a">
+<title>Kasir Sementara — Hokky Rasa</title>
+<style>
+:root{--green:#176b3a;--green2:#21834b;--pale:#eaf5ee;--ink:#17231b;--muted:#68756d;--line:#e3e9e5;--bg:#f4f7f5;--white:#fff;--red:#c33d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#12552f,#21834b);color:white;padding:20px max(16px,calc((100% - 1200px)/2));}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;opacity:.85;margin-top:3px}.pill{font-size:11px;padding:7px 10px;border:1px solid #ffffff55;border-radius:20px;white-space:nowrap}
+main{max-width:1200px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:20px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #173c2510;overflow:hidden}.panel-head{padding:18px 18px 12px}.panel-head h2{margin:0;font-size:18px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.search-wrap{padding:0 18px 14px}.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:14px;outline:none}.search:focus{border-color:var(--green)}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:0 18px 15px;scrollbar-width:thin}.cat{border:1px solid var(--line);background:white;color:#405047;border-radius:20px;padding:8px 12px;font-size:12px;white-space:nowrap;cursor:pointer}.cat.active{background:var(--green);color:white;border-color:var(--green)}
+.menu-grid{padding:0 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}.menu-name{font-weight:650;font-size:13px;line-height:1.35;min-height:34px}.menu-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:13px;font-weight:750;color:var(--green)}.add{border:0;background:var(--pale);color:var(--green);font-weight:800;border-radius:9px;padding:8px 12px;cursor:pointer}.add:active{transform:scale(.97)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+.cart-panel{position:sticky;top:12px}.cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}.cart-head h2{font-size:18px;margin:0}.count{background:var(--pale);color:var(--green);font-size:12px;font-weight:700;padding:5px 9px;border-radius:20px}
+.cart-list{padding:4px 18px;max-height:340px;overflow:auto}.cart-empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}.cart-row{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.cart-title{font-size:13px;font-weight:650}.cart-meta{font-size:11px;color:var(--muted);margin-top:4px}.cart-price{font-size:13px;font-weight:700;text-align:right}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white;border-radius:7px;font-weight:700;cursor:pointer}.qty span{font-size:12px;font-weight:700;min-width:12px;text-align:center}.remove{border:0;background:none;color:var(--red);font-size:11px;cursor:pointer;padding:0 0 0 5px}
+.options{padding:15px 18px;border-top:1px solid var(--line)}.field-label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;font-size:13px;color:var(--ink)}
+.summary{padding:15px 18px 18px;background:#fbfcfb;border-top:1px solid var(--line)}.sumline{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:9px 0;color:#526057}.sumline strong{color:var(--ink)}.discount-line{color:var(--green)}.grand{border-top:1px dashed #cbd7ce;padding-top:13px;margin-top:13px;font-size:17px;font-weight:800;color:var(--green)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.action{border:0;border-radius:10px;padding:12px;font-weight:750;font-size:13px;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#edf1ee;color:#46534a}.footnote{font-size:10px;color:var(--muted);line-height:1.45;margin:12px 18px 16px}
+@media(max-width:850px){main{grid-template-columns:1fr;max-width:650px;margin:14px auto}.cart-panel{position:static;grid-row:1}.cart-list{max-height:280px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){header{padding:16px}.brand{font-size:18px}.pill{font-size:10px}.menu-grid{grid-template-columns:1fr 1fr;padding-left:12px;padding-right:12px;gap:8px}.panel-head{padding:15px 12px 10px}.search-wrap,.categories{padding-left:12px;padding-right:12px}.menu-item{padding:10px}.menu-name{font-size:12px}.price{font-size:12px}.add{padding:7px 9px}.cart-head,.cart-list,.options,.summary{padding-left:14px;padding-right:14px}}
+@media print{header,.menu-panel,.options,.actions,.footnote{display:none!important}body{background:white}main{display:block;margin:0;padding:0}.cart-panel{position:static;box-shadow:none;border:0}.cart-list{max-height:none}.panel{border:0}.cart-head{padding:0 0 12px}.summary{background:white}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">HOKKY RASA <span style="font-weight:400">| Kasir Sementara</span></div><div class="sub">Kalkulator transaksi • Harga menu mengikuti daftar harga asli</div></div><div class="pill">Pajak otomatis 10%</div></div></header>
+<main>
+<section class="panel menu-panel">
+ <div class="panel-head"><h2>Pilih Menu</h2><div class="hint">Harga yang tampil adalah harga asli, pajak dihitung otomatis setelah masuk keranjang.</div></div>
+ <div class="search-wrap"><input id="search" class="search" type="search" placeholder="Cari nama menu..."></div>
+ <div class="categories" id="categories"></div>
+ <div class="menu-grid" id="menuGrid"></div>
+</section>
+<section class="panel cart-panel">
+ <div class="cart-head"><h2>Keranjang</h2><span class="count" id="itemCount">0 item</span></div>
+ <div class="cart-list" id="cartList"><div class="cart-empty">Keranjang masih kosong.<br>Pilih menu untuk memulai transaksi.</div></div>
+ <div class="options">
+  <label class="field-label" for="discount">Pengaturan diskon</label>
+  <select id="discount" class="select">
+   <option value="0">Tanpa diskon</option>
+   <option value="20">Diskon 20%</option>
+   <option value="20">Diskon Nataru 20%</option>
+  </select>
+ </div>
+ <div class="summary">
+  <div class="sumline"><span>Subtotal (harga asli)</span><strong id="subtotal">Rp0</strong></div>
+  <div class="sumline"><span>Pajak 10%</span><strong id="tax">Rp0</strong></div>
+  <div class="sumline discount-line"><span id="discountLabel">Diskon</span><strong id="discountAmount">− Rp0</strong></div>
+  <div class="sumline grand"><span>Total pembayaran</span><span id="total">Rp0</span></div>
+  <div class="actions"><button class="action secondary" id="clear">Kosongkan</button><button class="action primary" id="print">Cetak ringkasan</button></div>
+ </div>
+ <div class="footnote">Perhitungan: subtotal harga asli + pajak 10% − diskon. Diskon 20% dihitung dari subtotal harga asli. Gunakan sebagai alat bantu perhitungan sementara; konfirmasi kebijakan pajak/diskon dengan pengelola.</div>
+</section>
+</main>
+<script>
+const MENU_DATA = [{"name": "Nasi Goreng Kulit", "price": 23000, "category": "MAINCOURSE"}, {"name": "Nasi Goreng Seafood", "price": 28000, "category": "MAINCOURSE"}, {"name": "Nasi Goreng Dendeng Lemak", "price": 35000, "category": "MAINCOURSE"}, {"name": "Nasi Goreng Rempah Ayam", "price": 32000, "category": "MAINCOURSE"}, {"name": "Bihun Singapore", "price": 28000, "category": "MAINCOURSE"}, {"name": "Tamie", "price": 28000, "category": "MAINCOURSE"}, {"name": "Kwetiau Goreng Ayam", "price": 25000, "category": "MAINCOURSE"}, {"name": "Kwetiau Goreng Seafood", "price": 28000, "category": "MAINCOURSE"}, {"name": "Kwetiau Siram Ayam", "price": 25000, "category": "MAINCOURSE"}, {"name": "Kwetiau Siram Seafood", "price": 28000, "category": "MAINCOURSE"}, {"name": "Ayam Cabe Garam", "price": 30000, "category": "MAINCOURSE"}, {"name": "Ayam Goreng Mentega", "price": 35000, "category": "MAINCOURSE"}, {"name": "Ayam Telur Asin", "price": 35000, "category": "MAINCOURSE"}, {"name": "Fuyung Hai", "price": 38000, "category": "MAINCOURSE"}, {"name": "Nasi Kulit Hokky", "price": 15000, "category": "PAKET NASI"}, {"name": "Nasi Telur Hokky", "price": 15000, "category": "PAKET NASI"}, {"name": "Sawi Roll", "price": 20000, "category": "APPETIZER"}, {"name": "Wonton Rebus", "price": 18000, "category": "APPETIZER"}, {"name": "Wonton Goreng", "price": 18000, "category": "APPETIZER"}, {"name": "Tahu Cabe Garam", "price": 18000, "category": "APPETIZER"}, {"name": "Udang Sereal", "price": 26000, "category": "APPETIZER"}, {"name": "Pakcoy Garlic", "price": 20000, "category": "VEGETABLE"}, {"name": "Capjay Ayam", "price": 24000, "category": "VEGETABLE"}, {"name": "Capjay Seafood", "price": 28000, "category": "VEGETABLE"}, {"name": "Cah Tauge Teri", "price": 27000, "category": "VEGETABLE"}, {"name": "Wonton Soup", "price": 28000, "category": "SOUP & EGG"}, {"name": "Soft Omelette", "price": 20000, "category": "SOUP & EGG"}, {"name": "Cawan Mushi", "price": 18000, "category": "SOUP & EGG"}, {"name": "Nasi Putih", "price": 8000, "category": "ADDITIONAL"}, {"name": "Nasi Daun Jeruk", "price": 10000, "category": "ADDITIONAL"}, {"name": "Telur Dadar / Ceplok", "price": 10000, "category": "ADDITIONAL"}, {"name": "Es Batu", "price": 2000, "category": "ADDITIONAL"}, {"name": "Kopi Tubruk", "price": 10000, "category": "KOPI"}, {"name": "Kopi Susu", "price": 15000, "category": "KOPI"}, {"name": "Butter Coffee", "price": 12000, "category": "KOPI"}, {"name": "Capucino", "price": 18000, "category": "KOPI"}, {"name": "Espresso", "price": 15000, "category": "KOPI"}, {"name": "Americano Hot", "price": 15000, "category": "KOPI"}, {"name": "Americano Ice", "price": 17000, "category": "KOPI"}, {"name": "Cincau Ori", "price": 12000, "category": "NON KOPI"}, {"name": "Cincau Susu", "price": 14000, "category": "NON KOPI"}, {"name": "Es Tomat", "price": 12000, "category": "NON KOPI"}, {"name": "Tomat Hangat", "price": 8000, "category": "NON KOPI"}, {"name": "Es Teh", "price": 10000, "category": "NON KOPI"}, {"name": "Teh Hangat", "price": 8000, "category": "NON KOPI"}, {"name": "Es Jeruk Peras", "price": 15000, "category": "NON KOPI"}, {"name": "Es Jeruk Nipis", "price": 15000, "category": "NON KOPI"}, {"name": "Es Lemon Tea", "price": 15000, "category": "NON KOPI"}, {"name": "Es Lemon Grass", "price": 12000, "category": "NON KOPI"}, {"name": "Es Syrup Selasih", "price": 10000, "category": "NON KOPI"}, {"name": "Es Matcha Lemon", "price": 15000, "category": "NON KOPI"}, {"name": "Matcha Latte", "price": 18000, "category": "NON KOPI"}, {"name": "Telur 1/2 Matang", "price": 10000, "category": "NON KOPI"}, {"name": "Air Mineral", "price": 5000, "category": "NON KOPI"}];
+const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+let activeCategory='Semua', cart={};
+const categories=['Semua',...new Set(MENU_DATA.map(x=>x.category))];
+const categoriesEl=document.getElementById('categories');
+const grid=document.getElementById('menuGrid');
+const search=document.getElementById('search');
+const discount=document.getElementById('discount');
+
+function renderCategories(){
+ categoriesEl.innerHTML='';
+ categories.forEach(cat=>{
+  const b=document.createElement('button');b.className='cat'+(cat===activeCategory?' active':'');b.textContent=cat;
+  b.onclick=()=>{activeCategory=cat;renderCategories();renderMenu()};categoriesEl.appendChild(b);
+ });
+}
+function renderMenu(){
+ const q=search.value.trim().toLowerCase();
+ const items=MENU_DATA.filter(x=>(activeCategory==='Semua'||x.category===activeCategory)&&x.name.toLowerCase().includes(q));
+ grid.innerHTML='';
+ if(!items.length){grid.innerHTML='<div class="empty">Menu tidak ditemukan.</div>';return}
+ items.forEach(item=>{
+  const el=document.createElement('div');el.className='menu-item';
+  const name=document.createElement('div');name.className='menu-name';name.textContent=item.name;
+  const bottom=document.createElement('div');bottom.className='menu-bottom';
+  const price=document.createElement('span');price.className='price';price.textContent=money(item.price);
+  const add=document.createElement('button');add.className='add';add.textContent='+ Tambah';add.onclick=()=>addToCart(item);
+  bottom.append(price,add);el.append(name,bottom);grid.appendChild(el);
+ });
+}
+function addToCart(item){if(!cart[item.name])cart[item.name]={...item,qty:0};cart[item.name].qty++;renderCart()}
+function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
+function removeItem(name){delete cart[name];renderCart()}
+function renderCart(){
+ const list=document.getElementById('cartList');list.innerHTML='';
+ const items=Object.values(cart);const count=items.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('itemCount').textContent=count+' item';
+ if(!items.length){list.innerHTML='<div class="cart-empty">Keranjang masih kosong.<br>Pilih menu untuk memulai transaksi.</div>'}
+ items.forEach(item=>{
+  const row=document.createElement('div');row.className='cart-row';
+  const left=document.createElement('div');const title=document.createElement('div');title.className='cart-title';title.textContent=item.name;
+  const meta=document.createElement('div');meta.className='cart-meta';meta.textContent=money(item.price)+' + pajak 10% / item';
+  const qty=document.createElement('div');qty.className='qty';
+  const minus=document.createElement('button');minus.textContent='−';minus.onclick=()=>changeQty(item.name,-1);
+  const number=document.createElement('span');number.textContent=item.qty;
+  const plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>changeQty(item.name,1);
+  const remove=document.createElement('button');remove.className='remove';remove.textContent='Hapus';remove.onclick=()=>removeItem(item.name);
+  qty.append(minus,number,plus,remove);left.append(title,meta,qty);
+  const price=document.createElement('div');price.className='cart-price';price.textContent=money(Math.round(item.price*1.1)*item.qty);
+  row.append(left,price);list.appendChild(row);
+ });
+ updateSummary();
+}
+function updateSummary(){
+ const subtotal=Object.values(cart).reduce((s,x)=>s+x.price*x.qty,0);
+ const tax=Math.round(subtotal*.10);
+ const rate=Number(discount.value)||0;
+ const discountAmount=Math.round(subtotal*rate/100);
+ const total=subtotal+tax-discountAmount;
+ document.getElementById('subtotal').textContent=money(subtotal);
+ document.getElementById('tax').textContent=money(tax);
+ document.getElementById('discountAmount').textContent='− '+money(discountAmount);
+ document.getElementById('discountLabel').textContent=rate?'Diskon '+(discount.selectedIndex===2?'Nataru 20%':'20%'):'Diskon';
+ document.getElementById('total').textContent=money(total);
+}
+search.addEventListener('input',renderMenu);
+discount.addEventListener('change',updateSummary);
+document.getElementById('clear').onclick=()=>{if(confirm('Kosongkan semua item di keranjang?')){cart={};discount.value='0';renderCart()}};
+document.getElementById('print').onclick=()=>{if(!Object.keys(cart).length){alert('Keranjang masih kosong.');return}window.print()};
+renderCategories();renderMenu();renderCart();
+</script>
+</body></html>
